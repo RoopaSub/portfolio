@@ -4,6 +4,7 @@ The portfolio at https://roopasubramanian.com. The whole site fits on one screen
 
 - `index.html`: all of the text, project links and small illustrations
 - `src/style.css`: colours, type and layout
+- `greeting/`: the festival greeting. Swap the file in this folder to change it, or delete it to take it down
 - `scripts/draw-tree.mjs`: draws the hero tree (`npm run draw` writes `public/tree.svg` and `public/tree-dark.svg`)
 
 ## Work on it

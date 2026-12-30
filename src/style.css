@@ -100,6 +100,22 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
 .panels > .on { visibility: visible; }
 .panels h2 { font-size: clamp(21px, 1.9vw, 30px); margin-bottom: 6px; }
 
+/* The festival greeting, shown only while there is a file in /greeting */
+.greeting-bar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 18px; font: 600 16px/1.2 'Anek Latin Variable', system-ui, sans-serif; text-align: start; color: #fff; background: var(--rose); border: 0; border-radius: 10px; cursor: pointer; }
+.greeting-bar:hover { background: #942459; }
+.greeting-bar svg { flex: none; width: 24px; height: 24px; color: #ffd98a; }
+.greeting-bar strong { flex: 1; font: 500 clamp(19px, 1.7vw, 26px)/1.1 var(--display); }
+.greeting-bar span { text-decoration: underline; text-underline-offset: 4px; }
+.greeting { padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #161f3b; max-width: calc(100vw - 24px); max-height: none; }
+.greeting::backdrop { background: #0b1130d9; }
+.greeting :is(video, img) { display: block; max-width: 100%; height: auto; max-height: calc(100dvh - 96px); margin: auto; }
+.greeting video { height: calc(100dvh - 96px); max-height: calc((100vw - 24px) * 16 / 9); aspect-ratio: 9 / 16; object-fit: contain; }
+.greeting div { display: flex; gap: 8px; padding: 10px; }
+.greeting :is(a, button) { flex: 1; display: grid; place-items: center; min-height: 44px; padding: 0 12px; font: 600 16px/1 'Anek Latin Variable', system-ui, sans-serif; color: #fff; background: none; border: 1.5px solid #ffffff80; border-radius: 6px; text-decoration: none; cursor: pointer; }
+.greeting a { background: var(--honey); border-color: var(--honey); color: #2a2350; }
+.greeting [hidden] { display: none; }
+.greeting :focus-visible { outline-color: #fff; }
+
 /* Portrait screens: violet on top, yellow below */
 @media (max-width: 860px), (max-aspect-ratio: 1) {
   main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(auto, 1fr) auto; }
@@ -125,6 +141,7 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
   .facts dt { font-size: 17px; white-space: nowrap; }
   .facts dd { display: none; }
   .side { gap: 12px; padding-block: 12px; justify-content: flex-start; }
+  .greeting-bar { min-height: 46px; padding: 4px 12px; font-size: 15px; }
   .projects > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doors { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .doors a { display: grid; grid-template-columns: 48px auto 1fr; align-items: center; column-gap: 10px; padding: 5px 12px 5px 5px; }

@@ -1,3 +1,5 @@
+import './greeting.js';
+
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 
 function show(tab) {
