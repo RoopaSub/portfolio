@@ -1,4 +1,4 @@
-// Draws public/tree.svg: a tree growing out of an open book, every leaf a little different.
+// Draws public/tree.svg: a tree growing out of an open book, no two leaves placed alike.
 // Run `npm run draw` after changing anything here.
 import { writeFileSync } from 'node:fs';
 
@@ -12,7 +12,7 @@ const rnd = () => {
 const between = (a, b) => a + rnd() * (b - a);
 const n = v => v.toFixed(1);
 
-const leafColours = ['#0b5c56', '#0b5c56', '#14796c', '#14796c', '#2f9a7c', '#2f9a7c', '#7dbb6a', '#d62f63', '#ffffff', '#ee6b3b'];
+const leafColours = ['#12393d', '#12393d', '#1f4f51', '#1f4f51', '#1f4f51', '#3f6f6c', '#3f6f6c', '#3f6f6c', '#6d9390', '#6d9390', '#9db5b2', '#b9852f'];
 const wood = [], light = [], back = [], front = [];
 
 function leaf(x, y, angle, size, layer) {
@@ -50,24 +50,20 @@ function branch(x, y, angle, length, width, depth) {
 branch(500, 842, -91, 205, 58, 6);
 
 const birds = [[118, 170, 1], [178, 128, 0.7], [902, 120, 0.8]]
-  .map(([x, y, s]) => `<path d="M-30-8Q-14-22 0 0Q14-22 30-8Q14-13 0 9Q-14-13-30-8Z" fill="#fff" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
-
-const falling = [[250, 610, '#d62f63', 0], [742, 590, '#ffffff', 2.5], [352, 660, '#14796c', 4.5], [655, 640, '#ee6b3b', 6.5]]
-  .map(([x, y, c, d]) => `<g transform="translate(${x} ${y})"><use class="fall" style="animation-delay:-${d}s" href="#l" fill="${c}"/></g>`).join('');
+  .map(([x, y, s]) => `<path d="M-30-8Q-14-22 0 0Q14-22 30-8Q14-13 0 9Q-14-13-30-8Z" fill="#6d9390" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
 
 const book = `
-<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#a81f4a"/>
-<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#e9dcc6"/>
-<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#d6c5a8"/>
+<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#12393d"/>
+<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#d3dddb"/>
+<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#bccac8"/>
 <path d="M168 912Q340 838 500 916L500 946Q330 890 150 940Z" fill="#fff"/>
-<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#f7ecd8"/>
-<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#eadcc4"/>
-<g fill="none" stroke="#d9c8ab" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
-<path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#5b2a2a"/>`;
+<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#f1f5f4"/>
+<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#d3dddb"/>
+<g fill="none" stroke="#b9c9c6" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
+<path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#2b3a3a"/>`;
 
 writeFileSync(new URL('../public/tree.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
-<style>.fall{animation:f 9s ease-in-out infinite}@keyframes f{0%{transform:translate(0,-60px) rotate(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(-70px,230px) rotate(220deg);opacity:0}}@media(prefers-reduced-motion:reduce){.fall{animation:none}}</style>
 <defs><path id="l" d="M0 0C6-13 24-15 36 0C24 15 6 13 0 0Z"/></defs>
-${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#5b2a2a"/><path d="${light.join('')}" fill="none" stroke="#8a4738" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}${falling}
+${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#2b3a3a"/><path d="${light.join('')}" fill="none" stroke="#56696a" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}
 </svg>`);
 console.log(`${back.length + front.length} leaves`);
