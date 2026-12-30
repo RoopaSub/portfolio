@@ -1,19 +1,26 @@
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('#nav');
+const tabs = [...document.querySelectorAll('[role="tab"]')];
 
-function setOpen(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-}
-
-menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', event => event.target.closest('a') && setOpen(false));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setOpen(false);
-    menu.focus();
+function show(tab) {
+  for (const other of tabs) {
+    const on = other === tab;
+    other.setAttribute('aria-selected', String(on));
+    other.tabIndex = on ? 0 : -1;
+    document.getElementById(other.getAttribute('aria-controls')).classList.toggle('on', on);
   }
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => show(tab));
+  tab.addEventListener('keydown', event => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    show(next);
+    next.focus();
+  });
 });
+// Links such as /#beliefs open that text.
+const linked = tabs.find(tab => `#${tab.getAttribute('aria-controls')}` === location.hash);
+if (linked) show(linked);
 
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme');
