@@ -6,6 +6,16 @@
   <title>Roopa Subramanian · Teacher &amp; Mentor</title>
   <meta name="description" content="Roopa Subramanian — teacher, mentor and lifelong learner. Reflections on teaching, faith and everyday life.">
   <meta name="theme-color" content="#aea6cd">
+  <script>
+    // Runs before first paint: the visitor's saved choice, otherwise their device's setting.
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#161f3b';
+    })();
+  </script>
   <link rel="canonical" href="https://roopasubramanian.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://roopasubramanian.com/">
@@ -30,16 +40,20 @@
     <a href="#beliefs">Beliefs</a>
     <a href="#interests">Beyond teaching</a>
   </nav>
+  <button class="theme" type="button" aria-label="Switch to dark theme">
+    <svg class="to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg>
+    <svg class="to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+  </button>
 </header>
 
 <main id="main">
   <section class="hero">
     <div class="sun" aria-hidden="true"></div>
     <svg class="hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#948cba" d="M0 190Q210 60 430 160T860 120T1260 130T1600 70V420H0Z"/>
-      <path fill="#6a6da3" d="M0 270Q260 130 560 240T1080 190T1600 200V420H0Z"/>
-      <path fill="#3f4f86" d="M0 320Q340 220 720 300T1600 250V420H0Z"/>
-      <path fill="#203866" d="M0 390Q520 290 1000 318Q1350 336 1600 316V420H0Z"/>
+      <path d="M0 190Q210 60 430 160T860 120T1260 130T1600 70V420H0Z"/>
+      <path d="M0 270Q260 130 560 240T1080 190T1600 200V420H0Z"/>
+      <path d="M0 320Q340 220 720 300T1600 250V420H0Z"/>
+      <path d="M0 390Q520 290 1000 318Q1350 336 1600 316V420H0Z"/>
     </svg>
     <div class="intro">
       <h1>Roopa Subramanian</h1>
@@ -47,7 +61,8 @@
       <p>A lifelong learner with a passion for teaching, mentoring and helping every student find their own way to grow.</p>
       <a class="button" href="#projects">Explore my projects</a>
     </div>
-    <img class="tree" src="/tree.svg?v=3" width="1000" height="980" alt="A tree in full leaf growing out of an open book">
+    <img class="tree day" loading="lazy" src="/tree.svg?v=4" width="1000" height="980" alt="A tree in full leaf growing out of an open book">
+    <img class="tree night" loading="lazy" src="/tree-dark.svg?v=4" width="1000" height="980" alt="A tree in full leaf growing out of an open book">
   </section>
 
   <section class="facts" aria-label="Experience at a glance">

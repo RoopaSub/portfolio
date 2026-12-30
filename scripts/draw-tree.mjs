@@ -1,4 +1,4 @@
-// Draws public/tree.svg: a tree growing out of an open book, no two leaves placed alike.
+// Draws public/tree.svg and public/tree-dark.svg: a tree growing out of an open book, no two leaves placed alike.
 // Run `npm run draw` after changing anything here.
 import { writeFileSync } from 'node:fs';
 
@@ -62,8 +62,13 @@ const book = `
 <g fill="none" stroke="#aea6cd" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
 <path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#433630"/>`;
 
-writeFileSync(new URL('../public/tree.svg', import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
 <defs><path id="l" d="M0 0C6-13 24-15 36 0C24 15 6 13 0 0Z"/></defs>
 ${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#433630"/><path d="${light.join('')}" fill="none" stroke="#6e5a50" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}
-</svg>`);
+</svg>`;
+writeFileSync(new URL('../public/tree.svg', import.meta.url), svg);
+
+// The dark theme needs a lighter trunk to stand out against the night sky.
+writeFileSync(new URL('../public/tree-dark.svg', import.meta.url), svg
+  .replaceAll('#433630', '#8b7064').replaceAll('#6e5a50', '#b39a8c'));
 console.log(`${back.length + front.length} leaves`);
