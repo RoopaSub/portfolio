@@ -72,9 +72,9 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
 .grove { flex: 1 1 0; min-height: 200px; position: relative; margin-top: 6px; }
 .tree { position: absolute; inset: 0 0 8px; width: 100%; height: calc(100% - 8px); object-fit: contain; object-position: 50% 100%; }
 .line-small { display: none; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; color: #fff; background: var(--blue); margin: -1px calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 12px var(--pad) calc(var(--pad) * .8); }
-.facts dt { font-size: clamp(20px, 1.8vw, 28px); color: var(--honey); }
-.facts dd { font-size: 15px; line-height: 1.35; margin-top: 3px; }
+.quote { color: #fff; background: var(--blue); margin: -1px calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: 12px var(--pad) calc(var(--pad) * .8); text-align: center; }
+.quote blockquote { margin: 0 auto; max-width: 24em; font: 500 clamp(20px, 1.8vw, 28px)/1.2 var(--display); letter-spacing: -.01em; color: var(--honey); text-wrap: balance; }
+.quote figcaption { font-size: 15px; margin-top: 6px; }
 .scene > .theme { position: absolute; top: var(--pad); right: var(--pad); }
 .theme { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--head); border: 1px solid currentColor; border-radius: 6px; background: none; cursor: pointer; }
 .theme svg { width: 22px; height: 22px; }
@@ -121,9 +121,9 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
   .grove { grid-area: 1 / 1 / 2 / -1; min-height: 0; margin: 0; }
   .tree { left: 50%; width: 42%; }
   .scene > .theme { top: 10px; right: 10px; }
-  .facts { grid-column: 1 / -1; grid-template-columns: auto auto auto; justify-content: space-between; gap: 8px; padding-block: 8px 7px; }
-  .facts dt { font-size: 17px; white-space: nowrap; }
-  .facts dd { display: none; }
+  .quote { grid-column: 1 / -1; padding-block: 6px 8px; }
+  .quote blockquote { font-size: 17px; }
+  .quote figcaption { font-size: 13px; margin-top: 2px; }
   .side { gap: 12px; padding-block: 12px; justify-content: flex-start; }
   .projects > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doors { grid-template-columns: minmax(0, 1fr); gap: 7px; }
@@ -138,9 +138,10 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
   .panels h2 { font-size: 19px; margin-bottom: 4px; }
 }
 /* The shortest phones */
-@media (max-width: 600px) and (max-height: 620px) {
+@media (max-width: 600px) and (max-height: 662px), (max-width: 374px) and (max-height: 690px) {
+  .hills { height: 34%; }
   body { font-size: 14.5px; line-height: 1.36; }
-  .scene { grid-template-rows: minmax(98px, 1fr) auto; }
+  .scene { grid-template-rows: minmax(90px, 1fr) auto; }
   .side { gap: 9px; padding-block: 10px 8px; }
   .doors { gap: 5px; }
   .doors svg { height: 34px; }
@@ -156,10 +157,11 @@ h1 { font-size: clamp(38px, 4.3vw, 72px); line-height: .96; padding-right: 60px;
   main { grid-template-columns: .8fr 1.2fr; grid-template-rows: auto; }
   h1 { font-size: 30px; }
   .role { font-size: 16px; margin-top: 4px; }
-  .line, .facts dd, .doors p, .projects > h2 { display: none; }
+  .line, .doors p, .projects > h2 { display: none; }
   .grove { min-height: 110px; }
-  .facts { gap: 8px; }
-  .facts dt { font-size: 15px; white-space: nowrap; }
+  .quote { padding-block: 6px 8px; }
+  .quote blockquote { font-size: 15px; }
+  .quote figcaption { font-size: 12px; margin-top: 1px; }
   .side { gap: 10px; padding-block: 10px; justify-content: center; }
   .doors { gap: 8px; }
   .doors a { padding: 7px; }
