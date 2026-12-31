@@ -273,6 +273,11 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .doors a { min-height: 30px; }
   .doors svg { width: 24px; height: 24px; }
 }
+@media (max-width: 340px) {
+  .quote { margin-inline: -14px; padding-inline: 6px; }
+  .quote blockquote { font-size: 14px; }
+  .role { font-size: 14px; margin-top: 2px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
