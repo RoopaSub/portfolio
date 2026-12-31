@@ -121,7 +121,7 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
 .greeting :focus-visible { outline-color: #fff; }
 
 /* Short laptop screens */
-@media (min-width: 861px) and (max-height: 740px) {
+@media (min-width: 861px) and (max-height: 889px), (min-width: 1500px) and (max-height: 949px) {
   :root { --pad: clamp(18px, 2vw, 28px); --gap: 14px; }
   body { font-size: 16px; line-height: 1.45; }
   .side { gap: 16px; padding-block: 0; }
@@ -139,6 +139,11 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .quote { padding-block: 12px 18px; }
 }
 /* Portrait screens: picture on top, reading below */
+@media (min-width: 861px) and (max-height: 620px) {
+  .side { gap: 10px; }
+  .doors { gap: 8px; }
+  .doors a { padding-block: 7px; }
+}
 @media (max-width: 860px), (max-aspect-ratio: 1) {
   main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(auto, 1fr) auto; gap: 16px; padding: var(--gap); }
   body { font-size: 16px; line-height: 1.5; }
@@ -172,7 +177,7 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .side { gap: 12px; padding: 0 4px 6px; justify-content: flex-start; }
   .greeting-bar { min-height: 44px; padding: 4px 14px; }
   .projects > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  /* One list instead of four boxes */
+  /* One list instead of boxes */
   .doors { grid-template-columns: minmax(0, 1fr); gap: 0; border-radius: 16px; background: var(--card); padding-inline: 12px; }
   .doors :is(h3, svg, span) { grid-row: 1; }
   .doors span { grid-column: 3; }
@@ -250,6 +255,23 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .tabs button { min-height: 36px; font-size: 14px; }
   .panels { margin-top: 8px; }
   .panels h2 { font-size: 16px; margin-bottom: 3px; }
+}
+/* Tablets held upright: room for five projects */
+@media (min-width: 601px) and (max-width: 860px) and (max-height: 1060px) and (orientation: portrait) {
+  main { gap: 12px; }
+  .scene { grid-template-rows: minmax(160px, 1fr) auto; }
+  .side { gap: 12px; padding-bottom: 2px; }
+  .projects > h2 { font-size: 22px; margin-bottom: 6px; }
+  .panels { margin-top: 10px; }
+  .panels h2 { margin-bottom: 6px; }
+  .doors { gap: 10px; }
+  .doors a { padding: 8px 12px; }
+  .doors svg { padding: 4px; }
+  .doors p { margin: 2px 0 4px; }
+}
+@media (max-width: 600px) and (max-height: 610px) {
+  .doors a { min-height: 30px; }
+  .doors svg { width: 24px; height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

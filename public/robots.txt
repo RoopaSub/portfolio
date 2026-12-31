@@ -1,0 +1,6 @@
+# Everyone is welcome, including AI assistants. Start with /llms.txt for a short summary.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://roopasubramanian.com/sitemap.xml
