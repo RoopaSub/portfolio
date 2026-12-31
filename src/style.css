@@ -86,6 +86,7 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
 .projects > h2 { font-size: clamp(24px, 2vw, 34px); margin-bottom: 16px; }
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.1vw, 20px); }
 .doors a { display: grid; grid-template-columns: clamp(72px, 7.2vw, 124px) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 18px; padding: clamp(12px, 1.1vw, 18px); border-radius: 18px; background: var(--card); color: inherit; text-decoration: none; }
+.doors a:last-child:nth-child(odd) { grid-column: 1 / -1; } /* an odd last card fills its row */
 .doors svg { grid-row: 1 / -1; align-self: center; width: 100%; aspect-ratio: 5 / 4; padding: 8px; border-radius: 12px; background: var(--art); }
 .doors :is(h3, p, span) { grid-column: 2; }
 .doors h3 { grid-row: 2; font-size: clamp(20px, 1.5vw, 25px); }
@@ -206,6 +207,11 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .panels h2 { font-size: 16.5px; margin-bottom: 3px; }
   .line-small { display: none; }
 }
+@media (max-width: 600px) and (max-height: 680px) {
+  .doors a { min-height: 33px; padding: 1px 0; }
+  .doors svg { width: 26px; height: 26px; }
+  .doors span { line-height: 1.1; }
+}
 @media (max-width: 600px) and (max-height: 610px) {
   body { font-size: 14px; line-height: 1.3; }
   main { --gap: 8px; gap: 7px; }
@@ -237,7 +243,7 @@ h1 { font-size: clamp(36px, 3.7vw, 64px); line-height: 1; padding-inline-end: 60
   .side { gap: 9px; padding: 0; justify-content: center; }
   .greeting-bar { min-height: 38px; border-radius: 11px; }
   .doors { gap: 7px; }
-  .doors a { grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; padding: 6px; border-radius: 12px; }
+  .doors a { grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; padding: 3px 6px; border-radius: 12px; }
   .doors svg { padding: 4px; border-radius: 8px; }
   .doors h3 { font-size: 16px; }
   .doors span { font-size: 12px; }
