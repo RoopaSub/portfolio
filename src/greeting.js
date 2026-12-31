@@ -1,6 +1,7 @@
 // Shows the video or picture in /greeting, if there is one. See greeting/README.md.
 const files = import.meta.glob('/greeting/*.{mp4,MP4,jpg,JPG,jpeg,JPEG,png,PNG,webp}', { eager: true, query: '?url', import: 'default' });
-const [path, url] = Object.entries(files)[0] ?? [];
+const [path, asset] = Object.entries(files)[0] ?? [];
+const url = `${asset}?v=2`; // v=2 steps past a bad copy the CDN stored under the plain address
 
 if (path) {
   const file = path.split('/').pop(), title = file.replace(/\.\w+$/, ''), video = /\.mp4$/i.test(file);

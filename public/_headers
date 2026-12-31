@@ -1,7 +1,8 @@
+# Nothing is stored on Cloudflare's edge: during a deploy it could keep a missing-page answer in place of a new file.
+# Browsers keep their copy but check that it is current.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
+  Cloudflare-CDN-Cache-Control: no-store
