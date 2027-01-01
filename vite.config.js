@@ -15,9 +15,9 @@ function readPage() {
   };
   const projects = [...html.matchAll(/<a class="[^"]+" href="([^"]+)">.*?<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>/gs)]
     .map(([, url, name, about]) => ({ url: new URL(url).href, name: text(name), about: text(about) }));
-  const sections = [...html.matchAll(/<div role="tabpanel"[^>]*>(.*?)<\/div>/gs)].map(([, part]) => ({
+  const sections = [...html.matchAll(/<section class="panel[^>]*>(.*?)<\/section>/gs)].map(([, part]) => ({
     title: text(part.match(/<h2>(.*?)<\/h2>/s)[1]),
-    paragraphs: [...part.matchAll(/<p(?: class="([^"]+)")?>(.*?)<\/p>/gs)].filter(([, name]) => name !== 'line-small').map(([, , p]) => text(p)),
+    paragraphs: [...part.matchAll(/<p(?: class="([^"]+)")?>(.*?)<\/p>/gs)].map(([, , p]) => text(p)),
   }));
   if (!projects.length || !sections.length) throw new Error('No projects or sections found in index.html. Update vite.config.js to suit.');
   return {

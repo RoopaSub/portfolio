@@ -12,7 +12,7 @@ const rnd = () => {
 const between = (a, b) => a + rnd() * (b - a);
 const n = v => v.toFixed(1);
 
-const leafColours = ['#17695f', '#17695f', '#17695f', '#23857a', '#23857a', '#23857a', '#3f9f92', '#3f9f92', '#3f9f92', '#74bdb1', '#74bdb1', '#f0845c', '#f0845c'];
+const leafColours = ['#8a3b52', '#8a3b52', '#a9546b', '#a9546b', '#a9546b', '#c57f90', '#c57f90', '#c57f90', '#dca9b3', '#dca9b3', '#edcdd2'];
 const wood = [], light = [], back = [], front = [];
 
 function leaf(x, y, angle, size, layer) {
@@ -53,13 +53,13 @@ const birds = [[118, 170, 1], [178, 128, 0.7], [902, 120, 0.8]]
   .map(([x, y, s]) => `<path d="M-30-8Q-14-22 0 0Q14-22 30-8Q14-13 0 9Q-14-13-30-8Z" fill="#fff" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
 
 const book = `
-<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#e0653a"/>
-<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#cfdfef"/>
-<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#b4cbe2"/>
+<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#8a3b52"/>
+<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#e2dde4"/>
+<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#cbc5d2"/>
 <path d="M168 912Q340 838 500 916L500 946Q330 890 150 940Z" fill="#fff"/>
-<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#eef5fc"/>
-<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#cfdfef"/>
-<g fill="none" stroke="#a9c3dc" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
+<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#f8f5f7"/>
+<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#e2dde4"/>
+<g fill="none" stroke="#bdb6c6" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
 <path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#5a4238"/>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
@@ -70,5 +70,6 @@ writeFileSync(new URL('../public/tree.svg', import.meta.url), svg);
 
 // The dark theme needs a lighter trunk to stand out against the night sky.
 writeFileSync(new URL('../public/tree-dark.svg', import.meta.url), svg
-  .replaceAll('#5a4238', '#b08f7d').replaceAll('#80655a', '#cfb5a5'));
+  .replaceAll('#5a4238', '#a58d8a').replaceAll('#80655a', '#c4afad')
+  .replaceAll('"#fff"', '"#e9e4ea"').replaceAll('#f8f5f7', '#dcd6df').replaceAll('#e2dde4', '#b9b3c2').replaceAll('#cbc5d2', '#a29cae').replaceAll('#8a3b52', '#b06a7e'));
 console.log(`${back.length + front.length} leaves`);

@@ -1,28 +1,36 @@
 import './greeting.js';
 
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const menu = document.querySelector('#menu'), menuButton = document.querySelector('.menu-button');
+const links = [...menu.querySelectorAll('a')], panels = [...document.querySelectorAll('.panel')];
+const wide = matchMedia('(min-width: 901px)');
 
-function show(tab) {
-  for (const other of tabs) {
-    const on = other === tab;
-    other.setAttribute('aria-selected', String(on));
-    other.tabIndex = on ? 0 : -1;
-    document.getElementById(other.getAttribute('aria-controls')).classList.toggle('on', on);
+// On computers the side menu swaps the text beside it. On phones the same links scroll to it.
+function show(id) {
+  if (!panels.some(panel => panel.id === id)) return;
+  for (const panel of panels) panel.classList.toggle('on', panel.id === id);
+  for (const link of links) {
+    if (link.hash === `#${id}`) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
   }
 }
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => show(tab));
-  tab.addEventListener('keydown', event => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    show(next);
-    next.focus();
-  });
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  toggleMenu(false);
+  show(link.hash.slice(1));
+  if (wide.matches) { event.preventDefault(); history.replaceState(null, '', link.hash); }
+});
+menuButton.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+document.addEventListener('click', event => { if (!event.target.closest('.top')) toggleMenu(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuButton.focus(); }
 });
 // Links such as /#beliefs open that text.
-const linked = tabs.find(tab => `#${tab.getAttribute('aria-controls')}` === location.hash);
-if (linked) show(linked);
+show('about');
+show(location.hash.slice(1));
 
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme');
@@ -31,7 +39,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a1a2b' : '#e3edf8';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1d27' : '#f7f4f5';
 }
 function savedTheme() {
   try { return localStorage.getItem('theme'); } catch { return null; }
