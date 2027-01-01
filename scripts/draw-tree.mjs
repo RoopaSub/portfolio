@@ -12,7 +12,7 @@ const rnd = () => {
 const between = (a, b) => a + rnd() * (b - a);
 const n = v => v.toFixed(1);
 
-const leafColours = ['#8a3b52', '#8a3b52', '#a9546b', '#a9546b', '#a9546b', '#c57f90', '#c57f90', '#c57f90', '#dca9b3', '#dca9b3', '#edcdd2'];
+const leafColours = ['#0b5c56', '#0b5c56', '#0b5c56', '#14796c', '#14796c', '#14796c', '#2f9a7c', '#2f9a7c', '#2f9a7c', '#5dab62', '#5dab62', '#93c566', '#93c566', '#f08a2c'];
 const wood = [], light = [], back = [], front = [];
 
 function leaf(x, y, angle, size, layer) {
@@ -53,23 +53,23 @@ const birds = [[118, 170, 1], [178, 128, 0.7], [902, 120, 0.8]]
   .map(([x, y, s]) => `<path d="M-30-8Q-14-22 0 0Q14-22 30-8Q14-13 0 9Q-14-13-30-8Z" fill="#fff" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
 
 const book = `
-<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#8a3b52"/>
-<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#e2dde4"/>
-<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#cbc5d2"/>
+<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#d9602b"/>
+<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#efe3c8"/>
+<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#dccba8"/>
 <path d="M168 912Q340 838 500 916L500 946Q330 890 150 940Z" fill="#fff"/>
-<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#f8f5f7"/>
-<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#e2dde4"/>
-<g fill="none" stroke="#bdb6c6" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
-<path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#5a4238"/>`;
+<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#fdf7e8"/>
+<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#efe3c8"/>
+<g fill="none" stroke="#d8c49c" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
+<path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#5b3026"/>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
 <defs><path id="l" d="M0 0C6-13 24-15 36 0C24 15 6 13 0 0Z"/></defs>
-${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#5a4238"/><path d="${light.join('')}" fill="none" stroke="#80655a" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}
+${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#5b3026"/><path d="${light.join('')}" fill="none" stroke="#84503f" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}
 </svg>`;
 writeFileSync(new URL('../public/tree.svg', import.meta.url), svg);
 
-// The dark theme needs a lighter trunk to stand out against the night sky.
+// At night the leaves and trunk are a little lighter, and the pages a little dimmer.
 writeFileSync(new URL('../public/tree-dark.svg', import.meta.url), svg
-  .replaceAll('#5a4238', '#a58d8a').replaceAll('#80655a', '#c4afad')
-  .replaceAll('"#fff"', '"#e9e4ea"').replaceAll('#f8f5f7', '#dcd6df').replaceAll('#e2dde4', '#b9b3c2').replaceAll('#cbc5d2', '#a29cae').replaceAll('#8a3b52', '#b06a7e'));
+  .replaceAll('#0b5c56', '#1c7d70').replaceAll('#14796c', '#279080').replaceAll('#5b3026', '#7d4a39').replaceAll('#84503f', '#a56f59')
+  .replaceAll('"#fff"', '"#f3ead3"').replaceAll('#fdf7e8', '#e6dabd').replaceAll('#efe3c8', '#cdbf9e').replaceAll('#dccba8', '#b5a684'));
 console.log(`${back.length + front.length} leaves`);

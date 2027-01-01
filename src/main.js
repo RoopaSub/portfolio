@@ -39,7 +39,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1b1d27' : '#f7f4f5';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#12413d' : '#ffc640';
 }
 function savedTheme() {
   try { return localStorage.getItem('theme'); } catch { return null; }
