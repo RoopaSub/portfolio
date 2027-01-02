@@ -12,8 +12,9 @@ const rnd = () => {
 const between = (a, b) => a + rnd() * (b - a);
 const n = v => v.toFixed(1);
 
-const leafColours = ['#0b5c56', '#0b5c56', '#0b5c56', '#14796c', '#14796c', '#14796c', '#2f9a7c', '#2f9a7c', '#2f9a7c', '#5dab62', '#5dab62', '#93c566', '#93c566', '#f08a2c'];
-const wood = [], light = [], back = [], front = [];
+const ink = '#0c3330';
+const leafColours = ['#0f5f52', '#0f5f52', '#0f5f52', '#1d8467', '#1d8467', '#1d8467', '#56ab5f', '#56ab5f'];
+const wood = [], back = [], front = [];
 
 function leaf(x, y, angle, size, layer) {
   const colour = leafColours[Math.floor(rnd() * leafColours.length)];
@@ -29,17 +30,16 @@ function branch(x, y, angle, length, width, depth) {
   const px = -Math.sin(rad), py = Math.cos(rad);
   const a = width / 2, b = end / 2, m = (a + b) / 2;
   wood.push(`M${n(x + px * a)} ${n(y + py * a)}Q${n(mx + px * m)} ${n(my + py * m)} ${n(ex + px * b)} ${n(ey + py * b)}A${n(b)} ${n(b)} 0 0 0 ${n(ex - px * b)} ${n(ey - py * b)}Q${n(mx - px * m)} ${n(my - py * m)} ${n(x - px * a)} ${n(y - py * a)}Z`);
-  if (width > 9) light.push(`M${n(x - px * a * 0.55)} ${n(y - py * a * 0.55)}Q${n(mx - px * m * 0.55)} ${n(my - py * m * 0.55)} ${n(ex - px * b * 0.55)} ${n(ey - py * b * 0.55)}`);
   if (depth <= 3) {
-    const count = depth === 0 ? 7 : 4;
+    const count = depth === 0 ? 3 : 1;
     for (let i = 0; i < count; i++) {
       const t = between(0.2, 1.1);
-      leaf(x + (ex - x) * t + between(-20, 20), y + (ey - y) * t + between(-20, 20), angle + between(-75, 75), between(0.7, 1.35), rnd() < 0.4 ? back : front);
+      leaf(x + (ex - x) * t + between(-20, 20), y + (ey - y) * t + between(-20, 20), angle + between(-75, 75), between(1.5, 2.5), rnd() < 0.4 ? back : front);
     }
   }
   if (depth === 0) return;
-  const spread = between(21, 31);
-  const kids = depth > 4 ? [-spread * 1.15, spread * 0.1, spread * 1.15] : [-spread, spread];
+  const spread = between(23, 33);
+  const kids = depth > 3 ? [-spread * 1.15, spread * 0.1, spread * 1.15] : [-spread, spread];
   for (const turn of kids) {
     let next = angle + turn + between(-7, 7);
     if (next > 8) next = 8 - rnd() * 14;      // keep the outer limbs from drooping
@@ -47,29 +47,22 @@ function branch(x, y, angle, length, width, depth) {
     branch(ex, ey, next, length * between(0.72, 0.84), end, depth - 1);
   }
 }
-branch(500, 842, -91, 205, 58, 6);
+branch(500, 790, -91, 185, 66, 5);
 
-const birds = [[118, 170, 1], [178, 128, 0.7], [902, 120, 0.8]]
-  .map(([x, y, s]) => `<path d="M-30-8Q-14-22 0 0Q14-22 30-8Q14-13 0 9Q-14-13-30-8Z" fill="#fff" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
 
-const book = `
-<path d="M150 938Q330 890 500 934Q670 890 850 938L862 968Q670 926 500 972Q330 926 138 968Z" fill="#d9602b"/>
-<path d="M150 926Q330 868 500 926L500 958Q330 906 142 954Z" fill="#efe3c8"/>
-<path d="M850 926Q670 868 500 926L500 958Q670 906 858 954Z" fill="#dccba8"/>
-<path d="M168 912Q340 838 500 916L500 946Q330 890 150 940Z" fill="#fff"/>
-<path d="M832 912Q660 838 500 916L500 946Q670 890 850 940Z" fill="#fdf7e8"/>
-<path d="M500 916Q470 896 425 884L440 924Q475 932 500 946Z" fill="#efe3c8"/>
-<g fill="none" stroke="#d8c49c" stroke-width="4" stroke-linecap="round"><path d="M205 912Q300 878 400 890"/><path d="M200 926Q300 890 385 902"/><path d="M795 912Q700 878 600 890"/><path d="M800 926Q700 890 615 902"/></g>
-<path d="M418 900Q470 886 474 826L526 826Q532 886 584 900Q540 900 520 922L500 908L482 922Q462 900 418 900Z" fill="#5b3026"/>`;
+// The book: flat pages and one thick line, as the Full colour look draws things.
+const book = `<g fill="#fffdf2" stroke="${ink}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+<path d="M120 800Q320 730 500 812Q680 730 880 800V872Q680 806 500 884Q320 806 120 872Z"/><path d="M500 812V884" fill="none"/>
+<path d="M190 818Q300 782 410 812M590 812Q700 782 810 818" fill="none" stroke-width="7"/></g>
+<path d="M424 826Q470 800 463 730H537Q530 800 576 826L500 848Z" fill="${ink}"/>`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 980">
-<defs><path id="l" d="M0 0C6-13 24-15 36 0C24 15 6 13 0 0Z"/></defs>
-${birds}<g>${back.join('')}</g><path d="${wood.join('')}" fill="#5b3026"/><path d="${light.join('')}" fill="none" stroke="#84503f" stroke-width="5" stroke-linecap="round"/><g>${front.join('')}</g>${book}
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900">
+<defs><g id="l"><path d="M0 0C5-13 22-17 38 0C22 17 5 13 0 0Z"/><path d="M5 0H27" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/></g></defs>
+<g>${back.join('')}</g><path d="${wood.join('')}" fill="${ink}"/><g>${front.join('')}</g>${book}
 </svg>`;
 writeFileSync(new URL('../public/tree.svg', import.meta.url), svg);
 
-// At night the leaves and trunk are a little lighter, and the pages a little dimmer.
+// On the dark green page the trunk and lines turn yellow, and the leaves lighten.
 writeFileSync(new URL('../public/tree-dark.svg', import.meta.url), svg
-  .replaceAll('#0b5c56', '#1c7d70').replaceAll('#14796c', '#279080').replaceAll('#5b3026', '#7d4a39').replaceAll('#84503f', '#a56f59')
-  .replaceAll('"#fff"', '"#f3ead3"').replaceAll('#fdf7e8', '#e6dabd').replaceAll('#efe3c8', '#cdbf9e').replaceAll('#dccba8', '#b5a684'));
+  .replaceAll(ink, '#ffc640').replaceAll('#0f5f52', '#1f8a70').replaceAll('#1d8467', '#3aa97c').replaceAll('#56ab5f', '#8fd07a').replaceAll('#fffdf2', '#0f3a36'));
 console.log(`${back.length + front.length} leaves`);

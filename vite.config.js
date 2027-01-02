@@ -1,29 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { line, name, projects, quote, role, sections } from './src/content.js';
 
-// Everything search engines and AI assistants read is built from index.html, so it always
+// Everything search engines and AI assistants read is built from src/content.js, so it always
 // matches the page: structured data, sitemap.xml, llms.txt and index.md (the page as Markdown).
 const site = 'https://roopasubramanian.com/';
 
 function readPage() {
-  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8').replace(/<!--.*?-->/gs, '');
-  const text = part => part.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  const one = pattern => {
-    const found = html.match(pattern);
-    if (!found) throw new Error(`index.html no longer matches ${pattern}. Update vite.config.js to suit.`);
-    return text(found[1]);
-  };
-  const projects = [...html.matchAll(/<a class="[^"]+" href="([^"]+)">.*?<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>/gs)]
-    .map(([, url, name, about]) => ({ url: new URL(url).href, name: text(name), about: text(about) }));
-  const sections = [...html.matchAll(/<section class="panel[^>]*>(.*?)<\/section>/gs)].map(([, part]) => ({
-    title: text(part.match(/<h2>(.*?)<\/h2>/s)[1]),
-    paragraphs: [...part.matchAll(/<p(?: class="([^"]+)")?>(.*?)<\/p>/gs)].map(([, , p]) => text(p)),
-  }));
-  if (!projects.length || !sections.length) throw new Error('No projects or sections found in index.html. Update vite.config.js to suit.');
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
   return {
-    name: one(/<h1>(.*?)<\/h1>/s), role: one(/<p class="role">(.*?)<\/p>/s), line: one(/<p class="line">(.*?)<\/p>/s),
-    description: one(/<meta name="description" content="([^"]+)"/), quote: one(/<blockquote>(.*?)<\/blockquote>/s), quotedFrom: one(/<figcaption>(.*?)<\/figcaption>/s),
-    projects, sections,
+    name, role, line, projects, quote: quote.words, quotedFrom: quote.from,
+    description: html.match(/<meta name="description" content="([^"]+)"/)[1],
+    sections: sections.map(({ title, text }) => ({ title, paragraphs: [text] })),
   };
 }
 
@@ -95,4 +83,5 @@ function discovery() {
   };
 }
 
-export default defineConfig({ plugins: [discovery()] });
+// The second build only makes the HTML of the page, for scripts/prerender.mjs.
+export default defineConfig(({ isSsrBuild }) => ({ plugins: isSsrBuild ? [] : [discovery()], publicDir: isSsrBuild ? false : 'public', ssr: { noExternal: true } }));

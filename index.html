@@ -12,9 +12,8 @@
       let saved = null;
       try { saved = localStorage.getItem('theme'); } catch {}
       const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.add('js');
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#12413d';
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0f3a36';
     })();
   </script>
   <link rel="canonical" href="https://roopasubramanian.com/">
@@ -28,86 +27,17 @@
   <meta property="og:url" content="https://roopasubramanian.com/">
   <meta property="og:title" content="Roopa Subramanian · Teacher &amp; Mentor">
   <meta property="og:description" content="Teacher and mentor with 15+ years of experience. Programming lessons, animated stories, quotes, Zen stories and vegetarian recipes.">
-  <meta property="og:image" content="https://roopasubramanian.com/og.png?v=12">
+  <meta property="og:image" content="https://roopasubramanian.com/og.png?v=13">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Roopa Subramanian's home page, with an illustrated tree growing out of an open book">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="/src/style.css">
-  <script type="module" src="/src/main.js"></script>
+  <noscript><style>.av-app .part { grid-area: auto; visibility: visible; margin-bottom: 32px; } .av-app .av-app-main { height: auto; }</style></noscript>
+  <script type="module" src="/src/main.jsx"></script>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <h1>Roopa Subramanian</h1>
-    <p class="role">Teacher &amp; mentor</p>
-    <p class="line">A lifelong learner with a passion for teaching, mentoring and helping every student find their own way to grow.</p>
-    <div class="tools">
-      <button class="theme" type="button" aria-label="Switch to dark theme">
-    <svg class="to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg>
-    <svg class="to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
-  </button>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    </div>
-    <nav id="menu" aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#beliefs">Beliefs</a>
-      <a href="#interests">Interests</a>
-    </nav>
-  </header>
-
-  <div class="scene">
-    <svg class="hills" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 210Q260 70 620 190T1600 90V420H0Z"/>
-      <path d="M0 300Q400 190 820 270T1600 210V420H0Z"/>
-      <path d="M0 372Q520 270 1000 322Q1350 356 1600 310V420H0Z"/>
-    </svg>
-    <div class="grove">
-      <img class="tree day" loading="lazy" src="/tree.svg?v=7" width="1000" height="980" alt="A green tree growing out of an open book">
-      <img class="tree night" loading="lazy" src="/tree-dark.svg?v=7" width="1000" height="980" alt="A green tree growing out of an open book">
-    </div>
-    <!-- Traditionally credited to Avvaiyar; the poem it comes from is not confirmed, so none is named -->
-    <figure class="quote">
-      <blockquote>“What we have learnt is a handful; what we have yet to learn is the size of the world.”</blockquote>
-      <figcaption>Avvaiyar, Tamil poet</figcaption>
-    </figure>
-  </div>
-
-  <div class="side">
-    <section class="projects" id="projects">
-      <h2>Projects</h2>
-      <!-- To add a project, copy one <a> line and change its link, text and web address. -->
-      <a class="learn" href="https://learn.roopasubramanian.com"><h3>Learn</h3><p>Learning resources and ideas</p><span>learn.roopasubramanian.com</span></a>
-      <a class="anim" href="https://anim.roopasubramanian.com"><h3>ANIM</h3><p>Animation projects and examples</p><span>anim.roopasubramanian.com</span></a>
-      <a class="quotes" href="https://quotes.roopasubramanian.com"><h3>Quotes</h3><p>A collection of reflections</p><span>quotes.roopasubramanian.com</span></a>
-      <a class="vibes" href="https://vibes.roopasubramanian.com"><h3>Vibes</h3><p>Zen stories, thoughts and a little quiet</p><span>vibes.roopasubramanian.com</span></a>
-      <a class="kitchen" href="https://vegkitchen.roopasubramanian.com"><h3>Veg Kitchen</h3><p>North and South Indian vegetarian recipes</p><span>vegkitchen.roopasubramanian.com</span></a>
-      <a class="games" href="https://games.roopasubramanian.com"><h3>Games</h3><p>Small games to play on your phone, even offline</p><span>games.roopasubramanian.com</span></a>
-    </section>
-  </div>
-
-  <main>
-    <section class="panel on" id="about">
-      <h2>Teaching has been one of the most enriching parts of my life.</h2>
-      <p>I’m Roopa Subramanian, with an MCA and B.Ed. I’ve spent 15+ years teaching and mentoring, including teaching at the higher secondary level. I have also been a board examiner for ICSE and PU examinations.</p>
-    </section>
-    <section class="panel" id="teaching">
-      <h2>My approach to teaching</h2>
-      <p>Every child has strengths and areas for growth. Teaching has taught me to notice those differences, understand where each student is, and guide them at a pace that works for them.</p>
-    </section>
-    <section class="panel" id="beliefs">
-      <h2>“There is beauty in the present moment. I’m learning to give it my full attention.”</h2>
-      <p>Life has its ups and downs. My faith in God helps me stay positive and trust in the meaning of each experience. I hope to encourage my students and others to keep growing through it all.</p>
-    </section>
-    <section class="panel" id="interests">
-      <h2>Beyond teaching</h2>
-      <p>I love listening to music. I learned some classical music in my earlier years and now especially enjoy film music. Guided meditation, yoga and the AOL Happiness Program have also been part of my journey. I enjoy being close to nature and taking walks whenever time allows. Cooking is another of my favourite things to do.</p>
-    </section>
-  </main>
-</div>
+<div id="root"></div>
 </body>
 </html>
